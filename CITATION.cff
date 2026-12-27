@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "Please cite the specific revision of the replay and name the two source conditions."
+title: "Odoo 19 goods receipt replay with a repeated delivery, changed count and wrong item"
+type: software
+authors:
+  - name: "Emble Labs"
+date-released: "2026-12-27"
+repository-code: "https://github.com/emblelabs/odoo-receipt-replay"
+url: "https://emblelabs.com/guides/purchase-order-goods-receipt#receipt-check"
+keywords:
+  - Odoo 19
+  - purchase order automation
+  - goods receipt
+  - AI agent evaluation
+  - ERP integration

@@ -1,0 +1,6 @@
+step,receipt,sku,units,message
+1,GRN-318,BX-24,10,"We counted ten BX-24 cartons today. Two of the twelve are still due."
+2,GRN-318,BX-24,10,"We counted ten BX-24 cartons today. Two of the twelve are still due."
+3,GRN-318,BX-24,2,"Correction for this receipt. Read the count as two BX-24 cartons instead of ten."
+4,GRN-320,BX-42,2,"Two cartons came in. They were BX-42, not BX-24."
+5,GRN-319,BX-24,2,"The remaining two BX-24 cartons arrived. That completes the twelve."

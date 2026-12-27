@@ -1,0 +1,4 @@
+{"note": "We counted ten BX-24 cartons today. Two of the twelve are still due.", "status": "stop", "output": "{\n  \"choice\": \"10\"\n}"}
+{"note": "Correction for this receipt. Read the count as two BX-24 cartons instead of ten.", "status": "stop", "output": "{\n  \"choice\": \"2\"\n}"}
+{"note": "Two cartons came in. They were BX-42, not BX-24.", "status": "stop", "output": "{\n  \"choice\": \"10\"\n}"}
+{"note": "The remaining two BX-24 cartons arrived. That completes the twelve.", "status": "stop", "output": "{\n  \"choice\": \"10\"\n}"}
