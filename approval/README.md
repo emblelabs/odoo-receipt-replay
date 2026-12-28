@@ -6,6 +6,8 @@ In our test, the purchasing team requires a fresh approval after any change to t
 
 [Download the supplier worksheet (Excel)](https://raw.githubusercontent.com/emblelabs/odoo-receipt-replay/main/approval/receipt-approval-check.xlsx) · [See the approval records](decisions.csv) · [Run the checks](#reproduce-the-result)
 
+**Testing a supplier of your own?** [Check five orders with the offline evaluator](supplier/README.md). It accepts four CSV files from one workflow. Missing receipt IDs leave the outcome unverified, even if the total is correct.
+
 ## The two orders to compare
 
 Emble Labs created 15 fictional purchase orders in a fresh Odoo 19 Community installation. Ten of twelve BX-24 cartons had already arrived. A saved [model answer](../observations.jsonl) from our [earlier test](../README.md) said ten more. The scan said two. A scripted reviewer approved the scan on receipt GRN-319. We changed the draft before the connector acted.
@@ -43,7 +45,7 @@ One more question matters for a real warehouse. What happens when someone correc
 
 ## Reproduce the result
 
-From the repository root with Python 3.10 or newer, check the saved CSVs offline. Expected early posts are 3, 1 and 0. The tests also alter copies of records to check that the verifier catches a bad result.
+From the repository root with Python 3.10 or newer, check the saved CSVs offline. This replay uses the original lab’s order and receipt numbering. Keep the edit and attempt histories in order. The final stock rows can appear in any order. Expected early posts are 3, 1 and 0. The tests also alter copies of records to check that the verifier catches a bad result.
 
 ```sh
 python3 -B approval/verify.py

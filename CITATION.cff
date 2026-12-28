@@ -13,3 +13,10 @@ keywords:
   - goods receipt
   - AI agent evaluation
   - ERP integration
+references:
+  - type: data
+    title: "Odoo Goods Receipt Tests for AI Agents"
+    authors:
+      - name: "Emble Labs"
+    version: "1"
+    url: "https://www.kaggle.com/datasets/emblelabs/odoo-goods-receipt-tests-for-ai-agents"
