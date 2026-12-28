@@ -6,6 +6,8 @@ In our test, the purchasing team requires a fresh approval after any change to t
 
 [Download the supplier worksheet (Excel)](https://raw.githubusercontent.com/emblelabs/odoo-receipt-replay/main/approval/receipt-approval-check.xlsx) · [See the approval records](decisions.csv) · [Run the checks](#reproduce-the-result)
 
+Enter observations in the blue cells on **Supplier demo** and leave unknowns blank.
+
 **Testing a supplier of your own?** [Check five orders with the offline evaluator](supplier/README.md). It accepts four CSV files from one workflow. Missing receipt IDs leave the outcome unverified, even if the total is correct.
 
 ## The two orders to compare
