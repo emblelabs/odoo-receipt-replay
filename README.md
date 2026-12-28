@@ -27,6 +27,8 @@ Ask the person running the demo to reopen the order **before** the final two car
 * **P00004** recorded ten against GRN-318 and two against GRN-319. The changed count and different item went to review.
 * **P00007** still had two open. The final delivery note said “The remaining two BX-24 cartons arrived. That completes the twelve.” The model returned ten. The check against the scan stopped the write. This leaves a real task for someone to resolve.
 
+**What if a manager clears that hold and the count changes again?** In a [second Odoo experiment](approval/README.md), three approval rules all produced the same final stock. One allowed three updates too early. Compare the saved decisions or [test a supplier with the worksheet](https://raw.githubusercontent.com/emblelabs/odoo-receipt-replay/main/approval/receipt-approval-check.xlsx).
+
 One easy mistake is to read the quantity on a pending transfer as a completed receipt. In [the last row of the SQL export](final.csv), WH/IN/00014 carries a quantity of two and inherits the earlier reference. It is still assigned, with its picked flag false. The stock count is ten. The order total repeats once per transfer in this export. Summing that column would double count it.
 
 [Inspect the five notes](events.csv) · [Check every decision](record.csv) · [Use the purchase order worksheet](https://emblelabs.com/guides/purchase-order-goods-receipt?utm_source=github&utm_medium=referral#receipt-check)

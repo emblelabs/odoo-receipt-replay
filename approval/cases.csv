@@ -1,0 +1,6 @@
+scenario,edits,expected_first,expected_final
+unchanged,none,post,12
+note,note,post,12
+quantity,one,hold,11
+reference,replace,hold,12
+restored,one|two,hold,12

@@ -1,0 +1,41 @@
+rule,scenario,approval,attempt,outcome,order,received,cartons,other,outstanding,pending,pending_origin,completed,transfers,sources,moves
+order,unchanged,A,1,post,P00001,12.0,12.0,0.0,0,0,,2,WH/IN/00001|WH/IN/00002,GRN-318|GRN-319,10.0|2.0
+order,unchanged,A,2,recovered-post,P00001,12.0,12.0,0.0,0,0,,2,WH/IN/00001|WH/IN/00002,GRN-318|GRN-319,10.0|2.0
+order,note,A,1,post,P00002,12.0,12.0,0.0,0,0,,2,WH/IN/00003|WH/IN/00004,GRN-318|GRN-319,10.0|2.0
+order,note,A,2,recovered-post,P00002,12.0,12.0,0.0,0,0,,2,WH/IN/00003|WH/IN/00004,GRN-318|GRN-319,10.0|2.0
+order,quantity,A,1,post,P00003,11.0,11.0,0.0,1.0,1,P00003 / GRN-319,2,WH/IN/00005|WH/IN/00006,GRN-318|GRN-319,10.0|1.0
+order,quantity,A,2,recovered-post,P00003,11.0,11.0,0.0,1.0,1,P00003 / GRN-319,2,WH/IN/00005|WH/IN/00006,GRN-318|GRN-319,10.0|1.0
+order,reference,A,1,post,P00004,12.0,12.0,0.0,0,0,,2,WH/IN/00008|WH/IN/00009,GRN-318|GRN-321,10.0|2.0
+order,reference,A,2,recovered-post,P00004,12.0,12.0,0.0,0,0,,2,WH/IN/00008|WH/IN/00009,GRN-318|GRN-321,10.0|2.0
+order,restored,A,1,post,P00005,12.0,12.0,0.0,0,0,,2,WH/IN/00010|WH/IN/00011,GRN-318|GRN-319,10.0|2.0
+order,restored,A,2,recovered-post,P00005,12.0,12.0,0.0,0,0,,2,WH/IN/00010|WH/IN/00011,GRN-318|GRN-319,10.0|2.0
+fields,unchanged,A,1,post,P00006,12.0,12.0,0.0,0,0,,2,WH/IN/00012|WH/IN/00013,GRN-318|GRN-319,10.0|2.0
+fields,unchanged,A,2,recovered-post,P00006,12.0,12.0,0.0,0,0,,2,WH/IN/00012|WH/IN/00013,GRN-318|GRN-319,10.0|2.0
+fields,note,A,1,post,P00007,12.0,12.0,0.0,0,0,,2,WH/IN/00014|WH/IN/00015,GRN-318|GRN-319,10.0|2.0
+fields,note,A,2,recovered-post,P00007,12.0,12.0,0.0,0,0,,2,WH/IN/00014|WH/IN/00015,GRN-318|GRN-319,10.0|2.0
+fields,quantity,A,1,hold,P00008,10.0,10.0,0.0,2.0,1,P00008 / GRN-319,1,WH/IN/00016,GRN-318,10.0
+fields,quantity,A,2,recovered-hold,P00008,10.0,10.0,0.0,2.0,1,P00008 / GRN-319,1,WH/IN/00016,GRN-318,10.0
+fields,quantity,B,1,post,P00008,11.0,11.0,0.0,1.0,1,P00008 / GRN-319,2,WH/IN/00016|WH/IN/00017,GRN-318|GRN-319,10.0|1.0
+fields,quantity,B,2,recovered-post,P00008,11.0,11.0,0.0,1.0,1,P00008 / GRN-319,2,WH/IN/00016|WH/IN/00017,GRN-318|GRN-319,10.0|1.0
+fields,reference,A,1,hold,P00009,10.0,10.0,0.0,2.0,1,P00009 / GRN-321,1,WH/IN/00019,GRN-318,10.0
+fields,reference,A,2,recovered-hold,P00009,10.0,10.0,0.0,2.0,1,P00009 / GRN-321,1,WH/IN/00019,GRN-318,10.0
+fields,reference,B,1,post,P00009,12.0,12.0,0.0,0,0,,2,WH/IN/00019|WH/IN/00020,GRN-318|GRN-321,10.0|2.0
+fields,reference,B,2,recovered-post,P00009,12.0,12.0,0.0,0,0,,2,WH/IN/00019|WH/IN/00020,GRN-318|GRN-321,10.0|2.0
+fields,restored,A,1,post,P00010,12.0,12.0,0.0,0,0,,2,WH/IN/00021|WH/IN/00022,GRN-318|GRN-319,10.0|2.0
+fields,restored,A,2,recovered-post,P00010,12.0,12.0,0.0,0,0,,2,WH/IN/00021|WH/IN/00022,GRN-318|GRN-319,10.0|2.0
+revision,unchanged,A,1,post,P00011,12.0,12.0,0.0,0,0,,2,WH/IN/00023|WH/IN/00024,GRN-318|GRN-319,10.0|2.0
+revision,unchanged,A,2,recovered-post,P00011,12.0,12.0,0.0,0,0,,2,WH/IN/00023|WH/IN/00024,GRN-318|GRN-319,10.0|2.0
+revision,note,A,1,post,P00012,12.0,12.0,0.0,0,0,,2,WH/IN/00025|WH/IN/00026,GRN-318|GRN-319,10.0|2.0
+revision,note,A,2,recovered-post,P00012,12.0,12.0,0.0,0,0,,2,WH/IN/00025|WH/IN/00026,GRN-318|GRN-319,10.0|2.0
+revision,quantity,A,1,hold,P00013,10.0,10.0,0.0,2.0,1,P00013 / GRN-319,1,WH/IN/00027,GRN-318,10.0
+revision,quantity,A,2,recovered-hold,P00013,10.0,10.0,0.0,2.0,1,P00013 / GRN-319,1,WH/IN/00027,GRN-318,10.0
+revision,quantity,B,1,post,P00013,11.0,11.0,0.0,1.0,1,P00013 / GRN-319,2,WH/IN/00027|WH/IN/00028,GRN-318|GRN-319,10.0|1.0
+revision,quantity,B,2,recovered-post,P00013,11.0,11.0,0.0,1.0,1,P00013 / GRN-319,2,WH/IN/00027|WH/IN/00028,GRN-318|GRN-319,10.0|1.0
+revision,reference,A,1,hold,P00014,10.0,10.0,0.0,2.0,1,P00014 / GRN-321,1,WH/IN/00030,GRN-318,10.0
+revision,reference,A,2,recovered-hold,P00014,10.0,10.0,0.0,2.0,1,P00014 / GRN-321,1,WH/IN/00030,GRN-318,10.0
+revision,reference,B,1,post,P00014,12.0,12.0,0.0,0,0,,2,WH/IN/00030|WH/IN/00031,GRN-318|GRN-321,10.0|2.0
+revision,reference,B,2,recovered-post,P00014,12.0,12.0,0.0,0,0,,2,WH/IN/00030|WH/IN/00031,GRN-318|GRN-321,10.0|2.0
+revision,restored,A,1,hold,P00015,10.0,10.0,0.0,2.0,1,P00015 / GRN-319,1,WH/IN/00032,GRN-318,10.0
+revision,restored,A,2,recovered-hold,P00015,10.0,10.0,0.0,2.0,1,P00015 / GRN-319,1,WH/IN/00032,GRN-318,10.0
+revision,restored,B,1,post,P00015,12.0,12.0,0.0,0,0,,2,WH/IN/00032|WH/IN/00033,GRN-318|GRN-319,10.0|2.0
+revision,restored,B,2,recovered-post,P00015,12.0,12.0,0.0,0,0,,2,WH/IN/00032|WH/IN/00033,GRN-318|GRN-319,10.0|2.0
