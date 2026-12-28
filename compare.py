@@ -1,6 +1,7 @@
 """Compare the last trace per order against a separate SQL export."""
 import argparse
 import csv
+import re
 from decimal import Decimal
 from pathlib import Path
 from verify import inputs, records, verify, require
@@ -10,30 +11,37 @@ HERE = Path(__file__).resolve().parent
 
 def check(trace, rows):
     verify(trace, *inputs())
-    final = {x['order']:x for x in trace if x['step']=='5'}
+    # verify() checks five ordered snapshots per order and unique completed IDs.
+    final = {x['order']: x for x in trace if Decimal(x['step']) == 5}
+    completed = {receipt: po for po, x in final.items() for receipt in x['transfers'].split('|')}
+    # The trace records a pending count (zero or one) and origin, but no pending ID.
+    pending = {po for po, x in final.items() if Decimal(x['pending']) == 1}
     incoming = set()
     for row in rows:
-        key = row['po']
-        require(key in final and row['receipt'] not in incoming, 'Unexpected purchase order or duplicate transfer')
-        incoming.add(row['receipt'])
+        key, receipt = row['po'], row['receipt']
+        require(key in final, 'Unexpected purchase order')
+        require(re.fullmatch(r'[^|\s]+', receipt or ''), key + ' missing or invalid transfer ID')
+        require(receipt not in incoming, 'Duplicate transfer')
+        incoming.add(receipt)
         expected = final[key]
         require(row['default_code']=='BX-24', 'Different order line')
         for name, field in [('qty_received','received'),('stock','cartons')]:
             require(Decimal(row[name]) == Decimal(expected[field]), key+' '+name)
-        ids = expected['transfers'].split('|')
-        if row['receipt'] in ids:
-            pos = ids.index(row['receipt'])
+        if receipt in completed:
+            require(completed.pop(receipt) == key, 'Completed transfer belongs to a different order')
+            pos = expected['transfers'].split('|').index(receipt)
             origin = key + ' / ' + expected['sources'].split('|')[pos]
             count = expected['moves'].split('|')[pos]
             state = ('done','t')
         else:
-            require(expected['pending']=='1', 'Unexpected open transfer')
+            require(key in pending, key + ' unexpected open transfer')
+            pending.remove(key)
             origin, count, state = expected['pending_origin'], expected['outstanding'], ('assigned','f')
         require((row['state'],row['picked']) == state, key+' state or picked flag')
         require(row['origin']==origin, key+' source document')
         require(Decimal(row['quantity']) == Decimal(row['demand']) == Decimal(count), key+' quantity')
-    required = {i for x in final.values() for i in x['transfers'].split('|')}
-    require(required <= incoming and len(incoming)==len(required)+1, 'Missing transfer or extra pending rows')
+    require(not completed, 'Missing completed transfer')
+    require(not pending, 'Missing pending transfer')
 
 
 if __name__ == '__main__':

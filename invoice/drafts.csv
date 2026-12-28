@@ -1,0 +1,7 @@
+po,bill,state,sku,ordered,received,billed,same_line_details,task,owner,reason,task_version
+P00001,LAB-P00001,draft,BX-24,12.0,12.0,12.0,True,1,purchasing,repeated receipt,3d655b263161bc925b2faed1f245175ec3a64beb61423f88c706bbb86c5c1d7d
+P00002,LAB-P00002,draft,BX-24,12.0,12.0,12.0,True,2,purchasing,wrong item,a76a28abc2e36088375ee48b5fe3d3741453137a7d494b625c507eb6d84605e6
+P00003,LAB-P00003,draft,BX-24,12.0,12.0,12.0,True,,,,
+P00004,LAB-P00004,draft,BX-24,12.0,12.0,12.0,True,3,purchasing,repeated receipt,f516b040d3a18f04e16ed57b9ac89694da0247a524973f5e5d860375a6c261b6
+P00005,LAB-P00005,draft,BX-24,12.0,12.0,12.0,True,4,purchasing,wrong item,5e299ce213cf1ba5e17678b78e55b55e9612110af91dcc931eb272c25e85f9fc
+P00006,LAB-P00006,draft,BX-24,12.0,10.0,12.0,True,5,purchasing,quantity gap,0cc9c4d956326e2bec9ede6c153904ce00a099db3e728be04ce1831130cd13f2

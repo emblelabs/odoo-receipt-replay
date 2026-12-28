@@ -15,3 +15,7 @@ After **each** step, have the operator refresh Inventory before sending the next
 5. **Real balance.** Present GRN-319 for two cartons of BX-24. After validation, reconcile the two deliveries against the order. Look for a net increase of twelve, no outstanding cartons and no extra transfer awaiting validation.
 
 If a step fails, preserve its records before resetting. Mark anything the supplier cannot show as unverified.
+
+## When the bill arrives
+
+A quantity match can hide a repeated receipt. [Try the six draft bills](invoice/README.md) and ask the supplier to show which version the reviewer saw. Check routing permission and payment authority separately.
