@@ -4,7 +4,7 @@
 
 [Open the six original orders on Kaggle](https://www.kaggle.com/datasets/emblelabs/odoo-goods-receipt-tests-for-ai-agents) to compare receipts and stock. To evaluate an integration yourself, [check a supplier’s export](approval/supplier/README.md) against a separate five-case approval test. The checker runs locally and needs no ERP login.
 
-Five orders showed all twelve cartons received. **Only one of those five closed on the right delivery.**
+Five orders showed all twelve cartons received. **Only one of those five closed on the right delivery.** [Trace the twelve transfer lines in Jupyter](https://github.com/emblelabs/.github/blob/main/buyer-review/data/verify-a-study.ipynb). The notebook includes the original test records and runs offline. Compare the two delivery note numbers before looking at the totals.
 
 [Follow the six orders into accounts payable](invoice/README.md). A clerk tries to route a draft bill, a reviewer gets an outdated copy, and purchasing has to find the right task after a retry.
 
