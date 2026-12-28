@@ -1,0 +1,95 @@
+{
+  "name": "Emble Labs | Missing supplier invoices",
+  "id": "EmbleBillCheck29",
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "nodes": [
+    {
+      "name": "Run example",
+      "id": "dd3c0126-5523-42bc-a429-3f7bf8457e00",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "parameters": {},
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Fictional statement",
+      "id": "dd3c0126-5523-42bc-a429-3f7bf8457e01",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "function fixture(bills) {\n  const payments = bills.map(([bill],i) => ({\n    id: 'T'+(i+1), company:'A', vendor:'V'+(i+1), employee:'E'+(i+1),\n    currency:'EUR', cents:4800, bill\n  }))\n  // T7 appears before T3 on the statement. Same vendor, different cardholder.\n  payments.unshift({...payments[2], id:'T7', employee:'E7', bill:null})\n  const attachment = (i, file, changes={}) => {\n    const {id,bill,...identity} = payments.find(p=>p.id==='T'+i)\n    return {...identity,file,...changes}\n  }\n  const files = [\n    attachment(3,'D3'), attachment(6,'D6'), attachment(1,'D1'),\n    attachment(1,'D1-copy'), attachment(2,'D2',{cents:2400}),\n    attachment(4,'private',{company:'B'})\n  ]\n  const late = [attachment(7,'D7')]\n  // Simulated review decisions. T5 has no approval.\n  const approvals = payments.filter(p=>['T4','T7'].includes(p.id))\n    .map(p=>({...p, decision:'approved'}))\n  return {payments, files, late, approvals, bills}\n}\nreturn [{json:fixture([[\"LAB-P00001\",\"repeated receipt\"],[\"LAB-P00002\",\"wrong item\"],[\"LAB-P00003\",\"\"],[\"LAB-P00004\",\"repeated receipt\"],[\"LAB-P00005\",\"wrong item\"],[\"LAB-P00006\",\"quantity gap\"]])}]"
+      },
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "name": "Check files",
+      "id": "dd3c0126-5523-42bc-a429-3f7bf8457e02",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "function inspect(data) {\n  const {payments,files,bills} = data\n  const fields = ['company','vendor','employee','currency','cents']\n  const valid = r => fields.every(k=>k==='cents' ? Number.isSafeInteger(r[k]) && r[k]>0 :\n    typeof r[k]==='string' && r[k].trim()===r[k] && r[k].length>0)\n  if (![...payments,...files].every(valid)) throw Error('Incomplete match key')\n  for (const [rows, key] of [[payments,'id'],[files,'file']]) {\n    if (rows.some(r=>!r[key]) || new Set(rows.map(r=>r[key])).size!==rows.length)\n      throw Error('Missing or repeated ID')\n  }\n  return payments.map(p=>{\n    const same = r=>fields.every(k=>r[k]===p[k])\n    const nearby = files.filter(f=>f.company===p.company && f.vendor===p.vendor)\n    const loose = nearby.filter(f=>f.currency===p.currency && f.cents===p.cents)\n    const own = nearby.filter(f=>f.employee===p.employee)\n    const bill = bills.find(b=>b[0]===p.bill)\n    if (p.bill!==null && !bill) throw Error('Unknown draft')\n    const status = payments.filter(same).length!==1 ? 'ambiguous payment' :\n      own.length===0 ? 'missing' : own.length>1 ? 'multiple files' :\n      !same(own[0]) ? 'amount or currency differs' : 'identified'\n    return {payment:p.id, loose:loose.length===1 ? loose[0].file : null, status,\n      file:status==='identified' ? own[0].file : null, bill:p.bill,\n      purchasing:bill ? bill[1] || 'no task' : 'no draft'}\n  })\n}\nconst data=$input.first().json\nreturn [{json:{data,before:inspect(data)}}]"
+      },
+      "position": [
+        480,
+        0
+      ]
+    },
+    {
+      "name": "Recheck reminders",
+      "id": "dd3c0126-5523-42bc-a429-3f7bf8457e03",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "parameters": {
+        "jsCode": "function inspect(data) {\n  const {payments,files,bills} = data\n  const fields = ['company','vendor','employee','currency','cents']\n  const valid = r => fields.every(k=>k==='cents' ? Number.isSafeInteger(r[k]) && r[k]>0 :\n    typeof r[k]==='string' && r[k].trim()===r[k] && r[k].length>0)\n  if (![...payments,...files].every(valid)) throw Error('Incomplete match key')\n  for (const [rows, key] of [[payments,'id'],[files,'file']]) {\n    if (rows.some(r=>!r[key]) || new Set(rows.map(r=>r[key])).size!==rows.length)\n      throw Error('Missing or repeated ID')\n  }\n  return payments.map(p=>{\n    const same = r=>fields.every(k=>r[k]===p[k])\n    const nearby = files.filter(f=>f.company===p.company && f.vendor===p.vendor)\n    const loose = nearby.filter(f=>f.currency===p.currency && f.cents===p.cents)\n    const own = nearby.filter(f=>f.employee===p.employee)\n    const bill = bills.find(b=>b[0]===p.bill)\n    if (p.bill!==null && !bill) throw Error('Unknown draft')\n    const status = payments.filter(same).length!==1 ? 'ambiguous payment' :\n      own.length===0 ? 'missing' : own.length>1 ? 'multiple files' :\n      !same(own[0]) ? 'amount or currency differs' : 'identified'\n    return {payment:p.id, loose:loose.length===1 ? loose[0].file : null, status,\n      file:status==='identified' ? own[0].file : null, bill:p.bill,\n      purchasing:bill ? bill[1] || 'no task' : 'no draft'}\n  })\n}\nfunction recheck(data,before,after) {\n  return before.map(row=>{\n    const p = data.payments.find(x=>x.id===row.payment)\n    const now = after.find(x=>x.payment===row.payment)\n    const decisions = data.approvals.filter(a=>a.id===p.id)\n    const approved = decisions.length===1 && decisions[0].decision==='approved' &&\n      Object.keys(p).every(k=>decisions[0][k]===p[k])\n    const reminder = row.status!=='missing' ? 'no draft' :\n      now.status!=='missing' ? 'withdraw' : approved ? 'preview only' : 'hold for approval'\n    return {...row, latest:now.status, latestFile:now.file, reminder}\n  })\n}\nconst {data,before}=$input.first().json\nconst after=inspect({...data,files:data.files.concat(data.late)})\nreturn recheck(data,before,after).map(json=>({json}))"
+      },
+      "position": [
+        720,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Run example": {
+      "main": [
+        [
+          {
+            "node": "Fictional statement",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fictional statement": {
+      "main": [
+        [
+          {
+            "node": "Check files",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check files": {
+      "main": [
+        [
+          {
+            "node": "Recheck reminders",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

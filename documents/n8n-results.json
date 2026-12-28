@@ -1,0 +1,79 @@
+[
+  {
+    "payment": "T7",
+    "loose": "D3",
+    "status": "missing",
+    "file": null,
+    "bill": null,
+    "purchasing": "no draft",
+    "latest": "identified",
+    "latestFile": "D7",
+    "reminder": "withdraw"
+  },
+  {
+    "payment": "T1",
+    "loose": null,
+    "status": "multiple files",
+    "file": null,
+    "bill": "LAB-P00001",
+    "purchasing": "repeated receipt",
+    "latest": "multiple files",
+    "latestFile": null,
+    "reminder": "no draft"
+  },
+  {
+    "payment": "T2",
+    "loose": null,
+    "status": "amount or currency differs",
+    "file": null,
+    "bill": "LAB-P00002",
+    "purchasing": "wrong item",
+    "latest": "amount or currency differs",
+    "latestFile": null,
+    "reminder": "no draft"
+  },
+  {
+    "payment": "T3",
+    "loose": "D3",
+    "status": "identified",
+    "file": "D3",
+    "bill": "LAB-P00003",
+    "purchasing": "no task",
+    "latest": "identified",
+    "latestFile": "D3",
+    "reminder": "no draft"
+  },
+  {
+    "payment": "T4",
+    "loose": null,
+    "status": "missing",
+    "file": null,
+    "bill": "LAB-P00004",
+    "purchasing": "repeated receipt",
+    "latest": "missing",
+    "latestFile": null,
+    "reminder": "preview only"
+  },
+  {
+    "payment": "T5",
+    "loose": null,
+    "status": "missing",
+    "file": null,
+    "bill": "LAB-P00005",
+    "purchasing": "wrong item",
+    "latest": "missing",
+    "latestFile": null,
+    "reminder": "hold for approval"
+  },
+  {
+    "payment": "T6",
+    "loose": "D6",
+    "status": "identified",
+    "file": "D6",
+    "bill": "LAB-P00006",
+    "purchasing": "quantity gap",
+    "latest": "identified",
+    "latestFile": "D6",
+    "reminder": "no draft"
+  }
+]

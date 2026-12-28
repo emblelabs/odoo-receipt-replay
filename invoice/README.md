@@ -9,6 +9,8 @@ Two suppliers each bill for 12 cartons of BX-24. Both purchase orders say 12 rec
 
 Emble Labs built a test connector between receipt records and the purchasing team’s queue in Odoo 19 Community. **Four of the five apparent quantity matches used a repeated receipt or the wrong item.** The sixth bill claimed two more cartons than the order showed received. These are six deliberately difficult fictional cases. The fraction says nothing about error rates in ordinary purchasing.
 
+[What if the invoice arrives during review?](../documents/README.md) Run the six draft records and a seventh purchase through a local n8n workflow.
+
 ## When to bring in an integration team
 
 If your question is how to bill on quantities received, start with [Odoo’s purchase settings](https://www.odoo.com/documentation/19.0/applications/inventory_and_mrp/purchase/manage_deals/manage.html). If a scanner, an AI agent and the ERP disagree about the same delivery, ask an implementation firm to demonstrate which source it trusts and who can route the discrepancy.
