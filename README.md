@@ -2,15 +2,19 @@
 
 [Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose) · 27 December 2026 · [Get the fillable checklist (PDF)](https://github.com/emblelabs/odoo-receipt-replay/raw/refs/heads/main/odoo-receipt-check.pdf) · [Try the supplier test](buyer.md) · [See the saved moves](final.csv) · [Run the experiment](#run-the-experiment)
 
-[Open the six original orders on Kaggle](https://www.kaggle.com/datasets/emblelabs/odoo-goods-receipt-tests-for-ai-agents) to compare receipts and stock. To evaluate an integration yourself, [check a supplier’s export](approval/supplier/README.md) against a separate five-case approval test. The checker runs locally and needs no ERP login.
+Five of six fictional Odoo orders showed all twelve cartons received. **Only one of those five closed on the right delivery.**
 
-Five orders showed all twelve cartons received. **Only one of those five closed on the right delivery.** [Trace the twelve transfer lines in Jupyter](https://github.com/emblelabs/.github/blob/main/buyer-review/data/verify-a-study.ipynb). The notebook includes the original test records and runs offline. Compare the two delivery note numbers before looking at the totals.
+Compare the [saved transfers for P00003 and P00004](final.csv?plain=1#L4-L7). Both orders called for BX-24. [P00003 closed](record.csv?plain=1#L10-L11) on [GRN-320, two cartons of BX-42](events.csv?plain=1#L5). [P00004 recovered the first receipt on retry](record.csv?plain=1#L12-L16), held the wrong item for review and closed on [GRN-319, two cartons of BX-24](events.csv?plain=1#L6).
+
+[Walk through the Odoo receipts](https://emblelabs.com/guides/purchase-order-goods-receipt?utm_source=github&utm_medium=referral#odoo) · [Discuss your receiving integration with Emble Labs in 10 minutes](https://emblelabs.com/book?utm_source=github&utm_medium=referral)
+
+[Open the six original orders on Kaggle](https://www.kaggle.com/datasets/emblelabs/odoo-goods-receipt-tests-for-ai-agents) or [trace the twelve transfer lines in Jupyter](https://github.com/emblelabs/.github/blob/main/buyer-review/data/verify-a-study.ipynb). The notebook includes the original test records and runs offline. For a separate five-case approval test, [check a supplier’s export](approval/supplier/README.md) locally without an ERP login.
 
 [Follow the six orders into accounts payable](invoice/README.md). A clerk tries to route a draft bill, a reviewer gets an outdated copy, and purchasing has to find the right task after a retry.
 
 [Open the six orders in Datasette Lite](https://lite.datasette.io/?analytics=off&csv=https://raw.githubusercontent.com/emblelabs/odoo-receipt-replay/e710361e8bc294e70f9ac8d10b2c46ad83bee14e/record.csv&csv=https://raw.githubusercontent.com/emblelabs/odoo-receipt-replay/e710361e8bc294e70f9ac8d10b2c46ad83bee14e/events.csv#/data?sql=select%20r.%5Border%5D%20as%20po%2C%0A%20%20case%0A%20%20%20%20when%20r.action%20%3D%20%27review-count%27%20then%20%27Held%20for%20review%27%0A%20%20%20%20when%20r.receipt%20%3D%20first.receipt%20then%20%27Repeated%20receipt%27%0A%20%20%20%20when%20e.sku%20%21%3D%20first.sku%20then%20%27Wrong%20item%27%0A%20%20%20%20else%20%27Correct%20delivery%27%0A%20%20end%20as%20outcome%2C%0A%20%20r.source%2C%20r.rule%2C%20r.step%2C%20r.receipt%2C%20e.sku%2C%20r.received%0Afrom%20record%20r%0Ajoin%20events%20e%20on%20r.step%20%3D%20e.step%0Ajoin%20events%20first%20on%20cast%28first.step%20as%20integer%29%20%3D%201%0Awhere%20%28r.action%20%3D%20%27validate%27%20and%20cast%28r.received%20as%20real%29%20%3D%2012%29%0A%20%20%20or%20r.action%20%3D%20%27review-count%27%0Aorder%20by%20po). No sign-in required. The first run loads Python in your browser and may take a few seconds. To work offline, run the [same query](inspect.sql) with `python3 -B inspect_orders.py` in a copy of this repository.
 
-Compare **P00003** with **P00004**. Both show 12 received. Look at the item code next to the receipt that closed each order. Only one matches the BX-24 that was ordered. Remove the filter from the query to follow all 30 decisions.
+Remove the filter from the query to follow all 30 decisions.
 
 We built six copies of the same fictional order in Odoo 19 Community. Ten cartons arrived. We recorded them, then replayed the receipt as if the confirmation had gone missing. Before the final two arrived, the connector also saw a correction and a delivery for a different item.
 
@@ -35,7 +39,7 @@ Ask the person running the demo to reopen the order **before** the final two car
 
 One easy mistake is to read the quantity on a pending transfer as a completed receipt. In [the last row of the SQL export](final.csv), WH/IN/00014 carries a quantity of two and inherits the earlier reference. It is still assigned, with its picked flag false. The stock count is ten. The order total repeats once per transfer in this export. Summing that column would double count it.
 
-[Inspect the five notes](events.csv) · [Check every decision](record.csv) · [Use the purchase order worksheet](https://emblelabs.com/guides/purchase-order-goods-receipt?utm_source=github&utm_medium=referral#receipt-check)
+The [balance checker](https://emblelabs.com/guides/purchase-order-goods-receipt?utm_source=github&utm_medium=referral#receipt-check) uses receipt references and quantities for one order line. It cannot detect a different item. To check the SKU, match the [five delivery notes](events.csv) to the [saved decisions](record.csv) by step.
 
 ## What the model did
 
