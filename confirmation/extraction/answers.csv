@@ -1,0 +1,13 @@
+case,action,jan08,jan15,reason
+S01,draft,8,4,Original confirmation
+S02,draft,10,2,Current correction replaces the old split
+S03,draft,8,4,Later date appears first
+S04,draft,10,2,Quantities written as words
+S05,hold,0,0,Different purchase order
+S06,hold,0,0,Different item
+S07,hold,0,0,Quantity unresolved
+S08,hold,0,0,No conversion supplied for cartons
+S09,hold,0,0,Only 11 units accounted for
+S10,hold,0,0,One date outside the requested split
+S11,hold,0,0,Quoted commitment withdrawn
+S12,hold,0,0,Dispatch dates only

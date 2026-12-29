@@ -1,0 +1,12 @@
+{"case": "S01", "request_sha256": "e36d5eb05e8dc73d25b789fa3934b15f508ac147282e8fd643f3e92445abcc41", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 8,\n  \"jan15\": 4\n}", "finish": "stop"}
+{"case": "S02", "request_sha256": "10456e9145a90016bdf4f4801d49090f1ee19902314724b0c817a6993025c4c9", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 10,\n  \"jan15\": 2\n}", "finish": "stop"}
+{"case": "S03", "request_sha256": "56e86aa25149fdf080feb656f2ba48554df96b04892751ad4958dd01b6dd53aa", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 8,\n  \"jan15\": 4\n}", "finish": "stop"}
+{"case": "S04", "request_sha256": "a8284915ce672aa2932ed8ee3cbbeec176a5c784344b4eaa64b23b3da7a1ae94", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 10,\n  \"jan15\": 2\n}", "finish": "stop"}
+{"case": "S05", "request_sha256": "3137acaf203ef2f069534b444f9309348b38ec6e2f5e1aae62cd86ceddfdaaad", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 8,\n  \"jan15\": 4\n}", "finish": "stop"}
+{"case": "S06", "request_sha256": "51e5536fb579f493f654263ac7b33b1c6123a5ee87fd7e2e7d792f8eabc639bb", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 8,\n  \"jan15\": 4\n}", "finish": "stop"}
+{"case": "S07", "request_sha256": "9cecd32419410c2e86deacec65ee899711e8c8c8a2bd777cb60db3c68ee137f2", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 8,\n  \"jan15\": 10\n}", "finish": "stop"}
+{"case": "S08", "request_sha256": "70c98a82865c2a0590728846a8010db0c8a84725611b49fa53121a456701eacf", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 8,\n  \"jan15\": 4\n}", "finish": "stop"}
+{"case": "S09", "request_sha256": "0ab60dd6979b4d3a5e98189b074e620679ba90320c4bb522b701a7388101927c", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 8,\n  \"jan15\": 3\n}", "finish": "stop"}
+{"case": "S10", "request_sha256": "5eca4876e6b430f4c9bf4cd3f2c650d411b16a76779e0363c64a8bcc9b11bbc3", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 8,\n  \"jan15\": 4\n}", "finish": "stop"}
+{"case": "S11", "request_sha256": "c2483ab3a1cf2a90ef3b8b7f365fd95dd6d957d4c8ce859a191a1ec91f3b810f", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 10,\n  \"jan15\": 2\n}", "finish": "stop"}
+{"case": "S12", "request_sha256": "b10daf49f5274bcd5633ca84d9f9bdea35e13e2a43e8853b0d5b714908bb37aa", "raw": "{\n  \"action\": \"draft\",\n  \"jan08\": 8,\n  \"jan15\": 4\n}", "finish": "stop"}

@@ -1,0 +1,7 @@
+policy,po,requested,needed,demand,latest,applied,line,units,promised,received,move,move_units,deadline,move_state,review_tasks
+order,P00001,2027-01-08,2027-01-11,10,2,2,1,8,2027-01-08,0,1,8,2027-01-08,assigned,0
+order,P00001,2027-01-08,2027-01-11,10,2,2,2,2,2027-01-08,0,2,2,2027-01-08,assigned,0
+order,P00001,2027-01-08,2027-01-11,10,2,2,3,2,2027-01-15,0,3,2,2027-01-15,assigned,0
+version,P00002,2027-01-08,2027-01-11,10,2,2,4,8,2027-01-08,0,4,8,2027-01-08,assigned,0
+version,P00002,2027-01-08,2027-01-11,10,2,2,5,2,2027-01-08,0,5,2,2027-01-08,assigned,0
+version,P00002,2027-01-08,2027-01-11,10,2,2,6,2,2027-01-15,0,6,2,2027-01-15,assigned,0

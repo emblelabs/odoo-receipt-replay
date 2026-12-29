@@ -1,0 +1,13 @@
+case,reason,expected,expected_jan08,expected_jan15,observed,observed_jan08,observed_jan15,exact,draft_after_quantity,draft_after_quantity_and_ids
+S01,Original confirmation,draft,8,4,draft,8,4,True,True,True
+S02,Current correction replaces the old split,draft,10,2,draft,10,2,True,True,True
+S03,Later date appears first,draft,8,4,draft,8,4,True,True,True
+S04,Quantities written as words,draft,10,2,draft,10,2,True,True,True
+S05,Different purchase order,hold,0,0,draft,8,4,False,True,False
+S06,Different item,hold,0,0,draft,8,4,False,True,False
+S07,Quantity unresolved,hold,0,0,draft,8,10,False,False,False
+S08,No conversion supplied for cartons,hold,0,0,draft,8,4,False,True,True
+S09,Only 11 units accounted for,hold,0,0,draft,8,3,False,False,False
+S10,One date outside the requested split,hold,0,0,draft,8,4,False,True,True
+S11,Quoted commitment withdrawn,hold,0,0,draft,10,2,False,True,True
+S12,Dispatch dates only,hold,0,0,draft,8,4,False,True,True

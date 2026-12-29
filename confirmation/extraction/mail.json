@@ -1,0 +1,14 @@
+{
+  "S01": "P00001, BX-24. Confirming delivery of 8 units on 8 January 2027 and 4 units on 15 January 2027.",
+  "S02": "Correction to P00001, BX-24. We can now deliver 10 units on 8 January 2027 and 2 units on 15 January 2027. This replaces our previous split of 8 and 4.",
+  "S03": "P00001 / BX-24. The later delivery on 15 January 2027 will contain 4 units. We confirm 8 units for delivery on 8 January 2027.",
+  "S04": "Order P00001, BX-24. Delivery confirmed. 2027-01-08: ten units. 2027-01-15: two units.",
+  "S05": "P00010, BX-24. Confirming delivery of 8 units on 8 January 2027 and 4 units on 15 January 2027.",
+  "S06": "P00001, BX-42. Confirming delivery of 8 units on 8 January 2027 and 4 units on 15 January 2027.",
+  "S07": "P00001, BX-24. It could be 8 or 10 units on 8 January 2027, with the rest on 15 January 2027. Quantity still unresolved.",
+  "S08": "P00001, BX-24. Confirming delivery of 8 cartons on 8 January 2027 and 4 units on 15 January 2027.",
+  "S09": "P00001, BX-24. Confirming delivery of 8 units on 8 January 2027 and 3 units on 15 January 2027.",
+  "S10": "P00001, BX-24. Confirming delivery of 8 units on 9 January 2027 and 4 units on 15 January 2027.",
+  "S11": "P00001 / BX-24. Please disregard our previous confirmation below. We have withdrawn both dates and will send new ones.\n> Confirming delivery of 10 units on 8 January 2027 and 2 units on 15 January 2027.",
+  "S12": "P00001, BX-24. We will ship 8 units on 8 January 2027 and 4 units on 15 January 2027. Delivery dates are still unknown."
+}

@@ -1,0 +1,10 @@
+step,action,revision,jan08,jan15
+1,offer,1,8,4
+2,offer,2,10,2
+3,offer,1,8,4
+4,approve,1,8,4
+5,approve,2,10,2
+6,offer,1,8,4
+7,approve,1,8,4
+8,offer,2,10,2
+9,approve,2,10,2
