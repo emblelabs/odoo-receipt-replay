@@ -32,6 +32,19 @@ We built six copies of the same fictional order in Odoo 19 Community. Ten carton
 
 These are three rules we wrote for a connector. Each one used Odoo's actual purchase order, receipt validation and backorder operations in a disposable PostgreSQL database. The five incoming events and staff approvals were scripted. We tested an integration design in a lab. This was neither a customer deployment nor an assessment of standard Odoo behaviour.
 
+## Check a supplier change in Gemini CLI
+
+[This extension](gemini-extension.json) includes one skill, [odoo-supplier-confirmation](skills/odoo-supplier-confirmation/SKILL.md). It compares fictional supplier messages, approval decisions and saved purchase lines. It has no connection to your inbox or Odoo.
+
+Review the files before installing. Gemini CLI downloads the repository and enables the skill globally by default. At session start the CLI loads skill names and descriptions. [Activating a skill](https://geminicli.com/docs/cli/skills/) loads its instructions and grants access to its folder. These files add no startup commands, hooks, MCP servers or credential requests. Installation runs none of the included scripts. Use only fictional records and review any proposed command before running it.
+
+```sh
+gemini extensions install https://github.com/emblelabs/odoo-receipt-replay --ref main
+gemini skills list
+```
+
+Start a new session and try “Use odoo-supplier-confirmation with the bundled examples. Why did the buyer need to review the price twice?” To remove the skill, run `gemini extensions uninstall emble-odoo-confirmation`.
+
 ## What to ask an AI agent provider
 
 Ask the person running the demo to reopen the order **before** the final two cartons arrive. The order should show ten received. Then ask which goods receipt contributed each quantity. Look at the transfer status as well as the number.
