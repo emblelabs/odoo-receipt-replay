@@ -2,6 +2,8 @@
 
 [Emble Labs](https://emblelabs.com/enterprise-ai-agents?utm_source=github&utm_medium=referral#choose) · 27 December 2026 · [Get the fillable checklist (PDF)](https://github.com/emblelabs/odoo-receipt-replay/raw/refs/heads/main/odoo-receipt-check.pdf) · [Try the supplier test](buyer.md) · [See the saved moves](final.csv) · [Run the experiment](#run-the-experiment)
 
+**Checking supplier confirmation emails against Odoo purchase orders?** [Test a change in price during buyer approval](skills/odoo-supplier-confirmation/README.md). The buyer saw a $6 increase, but the current order was only $3 below the supplier’s price. Compare the [decision history](skills/odoo-supplier-confirmation/actions.csv) with the [saved stock move deadlines](skills/odoo-supplier-confirmation/lines.csv). This is a separate fictional Odoo 19 lab.
+
 **Before the truck arrives.** [Replay a supplier’s correction in Odoo](confirmation/README.md). Two orders ended on the same dates, but one accepted an obsolete approval twice. In a separate [12-email model test](confirmation/extraction/README.md), a cancelled promise still produced a draft.
 
 Five of six fictional Odoo orders showed all twelve cartons received. **Only one of those five closed on the right delivery.**

@@ -4,6 +4,8 @@ Emble Labs · Odoo 19 Community · December 29, 2026
 
 Both orders finish with ten units due on January 8 and two on January 15. Only the [history at step 7](trace.csv) shows that the first connector put a superseded delivery date back into the order. A later retry erased the visible difference.
 
+**What if the supplier revision is current but the PO changed?** [Try a different approval test](../skills/odoo-supplier-confirmation/README.md) with four supplier emails and a buyer who edits the price during review.
+
 ## A buyer's test
 
 Request twelve units on January 8, 2027. The January 11 build needs ten. Start with no stock or other supply. A supplier confirms eight on time and four a week later, then corrects that split to ten and two. Send the earlier confirmation again and try to approve it, both before and after accepting the correction. Finish by repeating the current confirmation and approval.
