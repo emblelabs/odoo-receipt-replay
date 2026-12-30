@@ -4,6 +4,14 @@ For a quick comparison use the [standalone buyer exercise](../skills/odoo-suppli
 
 This separate developer lab runs real Odoo and PostgreSQL processes. Use a disposable environment you control, without production access or secrets. Do not run it from an agent skill. The database listens only on a temporary local socket. That isolates the database connection but does not sandbox the local executables.
 
+## Verify with GitHub Actions
+
+Open the [public workflow runs](https://github.com/emblelabs/odoo-receipt-replay/actions/workflows/odoo-supplier.yml) and check the commit and conclusion. A successful run prints the fresh purchase lines, stock moves and decision history in the job summary. Check step 5 for a held approval at $123, step 6 for the new $126 total and step 7 for an unchanged retry. A matching final price alone would miss an earlier mistake.
+
+To run a separate check without installing Odoo locally, review [the workflow](../.github/workflows/odoo-supplier.yml), the scripts below and the [Odoo dependencies](https://github.com/odoo/odoo/blob/8cbf39884b28b9f362c815fbfba4ff26229cde2f/requirements.txt). In **your own public fork**, enable Actions if necessary, then choose **Actions → Reproduce supplier approval in Odoo 19 → Run workflow** on the reviewed branch. GitHub requires write access to the chosen repository. Do not add credentials, customer records or private messages. The job and its results are public.
+
+The job fetches both commits anonymously, omits Odoo translations and documentation, installs dependencies on a fresh Ubuntu runner and starts an isolated PostgreSQL 16 database. It checks the two new CSVs byte for byte against the saved examples. The run log includes the installed Python package versions because upstream leaves some dependencies unpinned. A pass reproduces this scripted example. It does not verify a customer deployment or simultaneous edits.
+
 ## Verify your copies
 
 1. From a fresh checkout of this repository, record the full revision with `git rev-parse HEAD`. Compare it to the revision you chose on the [company repository](https://github.com/emblelabs/odoo-receipt-replay/commits/main/). Check for a clean `git status --porcelain` and inspect [the runner](run.sh), [scripted buyer](pilot.py) and [stock query](verify.sql).

@@ -4,6 +4,8 @@
 
 **Checking supplier confirmation emails against Odoo purchase orders?** In our [fictional Odoo 19 test](skills/odoo-supplier-confirmation/README.md), the supplier offered $126. A buyer changed the order from $120 to $123. The old $6 approval was held for review. [Run the read-only MCP check](https://github.com/emblelabs/.github/tree/main/buyer-review/workflow-audit) and compare the $3 difference with steps 5 and 6 in the [decision history](skills/odoo-supplier-confirmation/actions.csv). [See the delivery dates saved in Odoo](skills/odoo-supplier-confirmation/lines.csv).
 
+[Check the latest Odoo replay on GitHub](https://github.com/emblelabs/odoo-receipt-replay/actions/workflows/odoo-supplier.yml) or [run it in your own public fork](supplier-confirmation-lab/README.md#verify-with-github-actions). Compare the approval history and the stock moves without installing Odoo on your computer.
+
 **Before the truck arrives.** [Replay a supplier’s correction in Odoo](confirmation/README.md). Two orders ended on the same dates, but one accepted an obsolete approval twice. In a separate [12-email model test](confirmation/extraction/README.md), a cancelled promise still produced a draft.
 
 Five of six fictional Odoo orders showed all twelve cartons received. **Only one of those five closed on the right delivery.**

@@ -1,0 +1,100 @@
+name: Reproduce supplier approval in Odoo 19
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/odoo-supplier.yml
+      - supplier-confirmation-lab/**
+      - skills/odoo-supplier-confirmation/**
+
+permissions: {}
+
+jobs:
+  compare:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    env:
+      ODOO_PIN: 8cbf39884b28b9f362c815fbfba4ff26229cde2f
+      PG_BIN: /usr/lib/postgresql/16/bin
+      GIT_TERMINAL_PROMPT: '0'
+      TZ: UTC
+    steps:
+      - name: Fetch both public sources by commit without credentials
+        run: |
+          set -euo pipefail
+          git init -q
+          git fetch --depth=1 --no-tags "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA"
+          git checkout --quiet --detach "$GITHUB_SHA"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test -z "$(git status --porcelain)"
+          grep -Fq "$ODOO_PIN" supplier-confirmation-lab/run.sh
+
+          # Exclude translations and documentation from this English replay.
+          git init -q "$RUNNER_TEMP/odoo"
+          cd "$RUNNER_TEMP/odoo"
+          git remote add origin https://github.com/odoo/odoo.git
+          git config remote.origin.promisor true
+          git config remote.origin.partialclonefilter blob:none
+          git fetch --filter=blob:none --depth=1 --no-tags origin "$ODOO_PIN"
+          git sparse-checkout set --no-cone '/*' '!**/i18n/' '!/doc/'
+          git checkout --quiet --detach "$ODOO_PIN"
+          test "$(git rev-parse HEAD)" = "$ODOO_PIN"
+          test -z "$(git status --porcelain)"
+
+      - name: Prepare Python 3.12 and verify PostgreSQL 16
+        run: |
+          set -euo pipefail
+          "$PG_BIN/initdb" --version | grep -F ' 16.'
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends python3.12-venv python3.12-dev \
+            build-essential libldap-dev libsasl2-dev libpq-dev libssl-dev
+          /usr/bin/python3.12 -m venv "$RUNNER_TEMP/env"
+          py="$RUNNER_TEMP/env/bin/python"
+          "$py" -m pip install --disable-pip-version-check -r "$RUNNER_TEMP/odoo/requirements.txt"
+          "$py" -m pip check
+          "$py" -m pip freeze
+          "$py" -B skills/odoo-supplier-confirmation/test_review.py
+
+      - name: Run the buyer scenario and compare fresh database exports
+        run: |
+          set -euo pipefail
+          export ODOO="$RUNNER_TEMP/odoo" PYTHON="$RUNNER_TEMP/env/bin/python"
+          log="$RUNNER_TEMP/replay.log"
+          lab_ok=true
+          bash supplier-confirmation-lab/run.sh | tee "$log" || lab_ok=false
+          lab=$(sed -n 's|^Local lab \(/tmp/inboxlab\.[A-Za-z0-9]*\)$|\1|p' "$log")
+          [[ "$lab" =~ ^/tmp/inboxlab\.[A-Za-z0-9]{8}$ ]]
+          if ! "$lab_ok"; then
+            for file in "$lab"/{init,modules,replay}.log; do
+              if [[ -f "$file" ]]; then tail -30 "$file"; fi
+            done
+            exit 1
+          fi
+          cd "$lab/run"
+          for csv in actions.csv lines.csv; do
+            diff -u "$GITHUB_WORKSPACE/skills/odoo-supplier-confirmation/$csv" "$csv"
+          done
+          {
+            echo '## Supplier approval replay'
+            echo "Both fresh CSVs match the published examples byte for byte."
+            echo "Repository commit: $GITHUB_SHA"
+            echo
+            echo "Odoo Community: $ODOO_PIN"
+            echo
+            echo 'The buyer changed the price before approving. Check rows 5–7 for the hold, approval and retry.'
+            echo '~~~text'
+            "$PYTHON" --version
+            "$PG_BIN/psql" --version
+            sha256sum actions.csv lines.csv
+            echo
+            cat actions.csv
+            echo
+            cat lines.csv
+            echo '~~~'
+            echo 'Fictional messages and scripted decisions in a fresh PostgreSQL database. No live mailbox or customer orders.'
+          } >> "$GITHUB_STEP_SUMMARY"
