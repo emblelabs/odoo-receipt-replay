@@ -1,5 +1,5 @@
 {
   "name": "emble-odoo-confirmation",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Check a supplier's revised price and delivery date against a buyer's approval and the saved Odoo 19 purchase lines. Uses fictional orders."
 }

@@ -34,7 +34,7 @@ These are three rules we wrote for a connector. Each one used Odoo's actual purc
 
 ## Check a supplier change in Gemini CLI
 
-[This extension](gemini-extension.json) includes one skill, [odoo-supplier-confirmation](skills/odoo-supplier-confirmation/SKILL.md). It compares fictional supplier messages, approval decisions and saved purchase lines. It has no connection to your inbox or Odoo.
+[This extension](gemini-extension.json) includes one skill, [odoo-supplier-confirmation](skills/odoo-supplier-confirmation/SKILL.md). It compares fictional supplier messages, approval decisions and saved purchase lines. The skill has no connection to your inbox or Odoo. The [optional developer lab](supplier-confirmation-lab/README.md) lives outside the skill. Version 1.0.1 limits each export to 4,096 bytes and checks the exact row counts before comparison.
 
 Review the files before installing. Gemini CLI downloads the repository and enables the skill globally by default. At session start the CLI loads skill names and descriptions. [Activating a skill](https://geminicli.com/docs/cli/skills/) loads its instructions and grants access to its folder. These files add no startup commands, hooks, MCP servers or credential requests. Installation runs none of the included scripts. Use only fictional records and review any proposed command before running it.
 
