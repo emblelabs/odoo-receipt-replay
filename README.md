@@ -6,6 +6,8 @@
 
 [The December 30 Odoo replay passed](https://github.com/emblelabs/odoo-receipt-replay/actions/runs/52722103498). GitHub’s runner matched the [approval history](https://github.com/emblelabs/odoo-receipt-replay/blob/d5763cf3120b693ace24626508807ed39fae0959/skills/odoo-supplier-confirmation/actions.csv) and [stock moves](https://github.com/emblelabs/odoo-receipt-replay/blob/d5763cf3120b693ace24626508807ed39fae0959/skills/odoo-supplier-confirmation/lines.csv) byte for byte. [See all runs](https://github.com/emblelabs/odoo-receipt-replay/actions/workflows/odoo-supplier.yml) or [repeat it in your own public fork](supplier-confirmation-lab/README.md#verify-with-github-actions).
 
+**Will a split delivery leave production short?** Two confirmed manufacturing orders needed twelve parts. The supplier promised ten by the cutoff. Odoo’s forecast still showed enough for both jobs until we moved one scheduled receipt. [Compare the five snapshots](supplier-confirmation-lab/forecast/README.md) or [inspect the stock figures](supplier-confirmation-lab/forecast/forecast.csv). This separate sandbox check uses fictional orders.
+
 **Before the truck arrives.** [Replay a supplier’s correction in Odoo](confirmation/README.md). Two orders ended on the same dates, but one accepted an obsolete approval twice. In a separate [12-email model test](confirmation/extraction/README.md), a cancelled promise still produced a draft.
 
 Five of six fictional Odoo orders showed all twelve cartons received. **Only one of those five closed on the right delivery.**

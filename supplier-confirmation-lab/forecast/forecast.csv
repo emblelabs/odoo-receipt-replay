@@ -1,0 +1,6 @@
+phase,cutoff_day,builds,on_hand,po_due,move_deadline,scheduled,incoming,demand,forecast,promise_short
+requested,10,1,0,12,12,12,12,10,2,0
+split_approved,10,1,0,10,10,12,12,10,2,0
+earlier_commitment,10,2,0,10,10,12,12,12,0,2
+schedule_aligned,10,2,0,10,10,10,10,12,-2,2
+later_cutoff,14,2,0,12,12,12,12,12,0,0

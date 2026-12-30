@@ -59,6 +59,7 @@ jobs:
           "$py" -m pip check
           "$py" -m pip freeze
           "$py" -B skills/odoo-supplier-confirmation/test_review.py
+          "$py" -B supplier-confirmation-lab/forecast/test_forecast.py
 
       - name: Run the buyer scenario and compare fresh database exports
         run: |
@@ -66,11 +67,11 @@ jobs:
           export ODOO="$RUNNER_TEMP/odoo" PYTHON="$RUNNER_TEMP/env/bin/python"
           log="$RUNNER_TEMP/replay.log"
           lab_ok=true
-          bash supplier-confirmation-lab/run.sh | tee "$log" || lab_ok=false
+          bash supplier-confirmation-lab/run.sh --forecast | tee "$log" || lab_ok=false
           lab=$(sed -n 's|^Local lab \(/tmp/inboxlab\.[A-Za-z0-9]*\)$|\1|p' "$log")
           [[ "$lab" =~ ^/tmp/inboxlab\.[A-Za-z0-9]{8}$ ]]
           if ! "$lab_ok"; then
-            for file in "$lab"/{init,modules,replay}.log; do
+            for file in "$lab"/{init,modules,replay,forecast}.log; do
               if [[ -f "$file" ]]; then tail -30 "$file"; fi
             done
             exit 1
@@ -79,9 +80,10 @@ jobs:
           for csv in actions.csv lines.csv; do
             diff -u "$GITHUB_WORKSPACE/skills/odoo-supplier-confirmation/$csv" "$csv"
           done
+          diff -u "$GITHUB_WORKSPACE/supplier-confirmation-lab/forecast/forecast.csv" forecast.csv
           {
             echo '## Supplier approval replay'
-            echo "Both fresh CSVs match the published examples byte for byte."
+            echo "All three fresh CSVs match the published examples byte for byte."
             echo "Repository commit: $GITHUB_SHA"
             echo
             echo "Odoo Community: $ODOO_PIN"
@@ -90,11 +92,13 @@ jobs:
             echo '~~~text'
             "$PYTHON" --version
             "$PG_BIN/psql" --version
-            sha256sum actions.csv lines.csv
+            sha256sum actions.csv lines.csv forecast.csv
             echo
             cat actions.csv
             echo
             cat lines.csv
+            echo
+            cat forecast.csv
             echo '~~~'
             echo 'Fictional messages and scripted decisions in a fresh PostgreSQL database. No live mailbox or customer orders.'
           } >> "$GITHUB_STEP_SUMMARY"

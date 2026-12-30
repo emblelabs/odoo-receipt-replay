@@ -2,6 +2,13 @@
 # Local lab only. Requires an installed Odoo Community 19 source tree, PostgreSQL 16 and Python. See README.md for the trust boundary.
 set -euo pipefail
 umask 077
+modules=purchase_stock
+if [[ $# -eq 1 && ${1:-} == --forecast ]]; then
+    modules=purchase_stock,mrp
+elif [[ $# -ne 0 ]]; then
+    echo "Usage: bash supplier-confirmation-lab/run.sh [--forecast]" >&2
+    exit 2
+fi
 cd "$(dirname "$0")"
 : "${ODOO:?absolute path to Odoo 19 source}" "${PYTHON:?absolute Python path with Odoo dependencies}"
 [[ "$ODOO" == /* && "$PYTHON" == /* && -f "$ODOO/odoo-bin" ]]
@@ -33,10 +40,14 @@ run_odoo() {
       --data-dir="$lab/files" -d "$PGDATABASE" "$@"
 }
 cd "$lab/run"
-run_odoo server -i purchase_stock --without-demo --stop-after-init > "$lab/modules.log" 2>&1
+run_odoo server -i "$modules" --without-demo --stop-after-init > "$lab/modules.log" 2>&1
 cp -R "$skill/messages" .
 cp "$skill/review.py" .
 run_odoo shell < "$src/pilot.py" > "$lab/replay.log" 2>&1
 "$PG_BIN/psql" -X -v ON_ERROR_STOP=1 --csv -f "$src/verify.sql" > lines.csv
 "$PYTHON" -B "$skill/check.py" .
+if [[ $modules == purchase_stock,mrp ]]; then
+    run_odoo shell < "$src/forecast/experiment.py" > "$lab/forecast.log" 2>&1
+    "$PYTHON" -B "$src/forecast/check.py" forecast.csv
+fi
 echo "Inspect $lab/run. PostgreSQL stops when this command exits."
